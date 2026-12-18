@@ -1,0 +1,34 @@
+﻿[INFO] JAVA_HOME: C:\PROGRA~1\MIE74D~1\JDK-21~1.10-
+[INFO] arthas-boot version: 4.3.6
+[INFO] Process 3132 already using port 3658
+[INFO] Process 3132 already using port 8563
+[INFO] arthas home: E:\deepseek top work\06_计算机简历生成\tools\arthas
+[INFO] The target process already listen port 3658, skip attach.
+[INFO] arthas-client connect 127.0.0.1 3658
+  ,---.  ,------. ,--------.,--.  ,--.  ,---.   ,---.                           
+ /  O  \ |  .--. ''--.  .--'|  '--'  | /  O  \ '   .-'                          
+|  .-.  ||  '--'.'   |  |   |  .--.  ||  .-.  |`.  `-.                          
+|  | |  ||  |\  \    |  |   |  |  |  ||  | |  |.-'    |                         
+`--' `--'`--' '--'   `--'   `--'  `--'`--' `--'`-----'                          
+
+wiki         https://arthas.aliyun.com/doc                                      
+version      4.3.6                                                              
+main_class   target\mes-1.0.0.jar                                               
+pid          3132                                                               
+start_time   2026-12-16 13:42:02.553                                            
+current_time 2026-12-16 13:43:58.225                                            
+
+[arthas@3132]$ trace com.example.mes.controller.ReportController create -n 1 | p 
+laintext
+Press Q or Ctrl+C to abort.
+Affect(class count: 2 , method count: 2) cost in 111 ms, listenerId: 2
+`---ts=2026-12-16 13:45:51.902;thread_name=http-nio-8082-exec-5;id=60;is_daemon=true;priority=5;TCCL=org.springframework.boot.web.embedded.tomcat.TomcatEmbeddedWebappClassLoader@79add732
+    `---[28.9261ms] com.example.mes.controller.ReportController$$SpringCGLIB$$0:create()
+        `---[99.82% 28.8728ms ] org.springframework.cglib.proxy.MethodInterceptor:intercept()
+            `---[85.68% 24.7375ms ] com.example.mes.controller.ReportController:create()
+                +---[99.78% 24.6819ms ] com.example.mes.service.ReportService:create() #32
+                `---[0.06% 0.0141ms ] com.example.mes.common.Result:success() #32
+
+Command execution times exceed limit: 1, so command will exit. You can set it with -n option.
+[arthas@3132]$ 
+
